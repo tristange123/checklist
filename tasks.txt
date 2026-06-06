@@ -1,0 +1,44 @@
+Roadmap:
+- Learn JWT and how auth works
+- create react frontend
+- configure database with Postgres
+- create Express backend with JWT
+- use Tanstack for requests
+- Implement Unit tests
+
+
+JWT notes:
+3 parts: Header, PayLoad, Signature:
+
+Header: contains metadata about the token
+{"alg": "HS256", "typ", "JWT"}
+
+Payload: contains ingo about the user + timestamp
+{"userId": 123, "exp": 1672531199}
+
+Signature: generated with HMAC(cryptographic algorithm) using the header, the token, and a secret key:
+- Security: user cannot change the payload without changing the signature and invalidating the token
+- user cannot 
+
+Final key is create by joing the 3 seprated with dots
+
+Steps:
+    On login:
+    - Client sends request, backend returns a JWT token and Refresh Token for that user
+    - Client saves the JWT token make can use it to access resources later for that user and save refresh token
+    On request:
+    - Client send request with the JWT
+    - Backend parses header + payload, computes signature using secret key
+    - If computed signature is equal to actual, auth is allowed
+Refresh Token:
+- If token request fails, generate a new token with refresh token, then send request again with the new token
+
+Stateless Auth:
+- the backend can verify the token with just the token itself, does not have to do a lookup
+
+Where to store tokens:
+- Memory: easy, needs a refresh token, not the most secure: store JWT in memory
+- HttpOnly Cookie: hard to steal, harder to set up: store refresh token there
+
+Authentication: verify if the token is valid (401 error, not authenticated)
+Authorization: verify if permission (403 error, authorized but not authenticated)
