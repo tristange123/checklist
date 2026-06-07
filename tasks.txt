@@ -5,6 +5,7 @@ Roadmap:
 - create Express backend with JWT
 - use Tanstack for requests
 - Implement Unit tests
+- Add admin role to view everyone's tables
 
 
 JWT notes:
