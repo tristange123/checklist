@@ -1,5 +1,5 @@
 import {config} from 'dotenv';
-import app from '../app.ts';
+import app from './app.js';
 
 config();
 
