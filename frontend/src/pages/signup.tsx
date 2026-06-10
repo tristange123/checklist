@@ -43,7 +43,8 @@ function Signup (){
                 navigate('/checklist');
             }
             else{
-                setLoginErrorMessage('Incorrect username/password');
+                const resultString = await result.text();
+                setLoginErrorMessage(resultString);
             }
         }
         catch(err){

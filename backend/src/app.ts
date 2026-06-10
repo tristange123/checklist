@@ -2,7 +2,7 @@ import express from 'express';
 import cors from "cors";
 import usersRoute from './routes/users.js'
 import checklistRoute from './routes/checklist.js'
-import authRoute from './routes/checklist.js'
+import authRoute from './routes/auth.js'
 
 
 const app = express();
