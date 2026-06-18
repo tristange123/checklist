@@ -13,17 +13,18 @@ function Signup (){
 
     async function processRegister(username: string, password: string){
         try {
-            const result = await fetch (`${import.meta.env.VITE_API_URL}/users`, {
+            const result = await fetch (`${import.meta.env.VITE_API_URL}/auth/register`, {
                 method: "POST",
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({username, password})
             });
             if (result.ok){
-                navigate('/checklist');
+                const token = await result.json();
+                navigate('/checklist', {state: {token}});
             }
             else{
-                const resultJson = await result.text();
-                setRegisterErrorMessage(resultJson);
+                const resultText = await result.text();
+                setRegisterErrorMessage(resultText);
             }
         }
         catch(err){
@@ -34,13 +35,14 @@ function Signup (){
 
     async function processLogin (username: string, password: string) {
         try {
-            const result = await fetch (`${import.meta.env.VITE_API_URL}/auth`, {
+            const result = await fetch (`${import.meta.env.VITE_API_URL}/auth/login`, {
                 method: "POST",
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({username, password})
             });
             if (result.ok){
-                navigate('/checklist');
+                const token = await result.json()
+                navigate('/checklist', {state: {token}});
             }
             else{
                 const resultString = await result.text();

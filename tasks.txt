@@ -43,3 +43,14 @@ Where to store tokens:
 
 Authentication: verify if the token is valid (401 error, not authenticated)
 Authorization: verify if permission (403 error, authorized but not authenticated)
+
+JsonWebToken Library:
+
+const token = jwt.sign(payload, secret, {expiresIn: "1h"})
+
+const payload = jwt.verify(token, secret), throws if bad token
+
+Frontend send in the token as a http header: 
+Authorization: Bearer ${token}
+
+Last task: adding to the add endpoint of checklist, react frontend for test
