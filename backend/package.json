@@ -7,7 +7,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -16,7 +16,8 @@
     "drizzle-orm": "^0.45.2",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
-    "pg": "^8.21.0"
+    "pg": "^8.21.0",
+    "supertest": "^7.2.2"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
@@ -25,6 +26,8 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^25.9.3",
     "@types/pg": "^8.20.0",
-    "typescript": "^6.0.3"
+    "@types/supertest": "^7.2.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
   }
 }

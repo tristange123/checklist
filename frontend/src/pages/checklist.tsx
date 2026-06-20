@@ -12,7 +12,7 @@ interface checklist_item {
 function Checklist (){
     const location = useLocation();
     const navigate = useNavigate();
-    const token = location.state.token;
+    const token = location?.state?.token || "badToken";
     const [validToken, setValidToken] = useState(true);
     const [user_id, setUser_id] = useState("");
     const [username, setUsername] = useState("");

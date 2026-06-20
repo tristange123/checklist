@@ -12,14 +12,14 @@ router.get('/:user_id', async (req: Request, res: Response) => {
 
         const user_id = req.params.user_id;
         if (user_id != req.user_id){
-            return res.status(400).send('Valid token but accessing another users info');
+            return res.status(403).send('Valid token but accessing another users info');
         }
         const result = await pool.query(
             "SELECT * FROM checklist_items WHERE user_id = $1 ORDER BY position ASC",
             [user_id]
             );
         
-        res.json(result.rows);
+        res.status(200).json(result.rows);
 
     }
     catch(err){
@@ -38,10 +38,10 @@ router.post('/:checklist_id/toggle', async (req: Request, res: Response) => {
             );
         
         if (result.rows.length == 0){
-            return res.status(400).send('Checklist item doesnt exist');
+            return res.status(404).send('Checklist item doesnt exist');
         }
         if ((result.rows[0]).user_id != req.user_id){
-            return res.status(400).send('Trying to change someone elses list');
+            return res.status(403).send('Trying to change someone elses list');
         }
 
        const updated = await pool.query(
@@ -49,7 +49,7 @@ router.post('/:checklist_id/toggle', async (req: Request, res: Response) => {
         [req.params.checklist_id]
        )
         
-        res.json(updated);
+        res.status(201).json(updated);
 
     }
     catch(err){
@@ -67,10 +67,10 @@ router.post('/:checklist_id/delete', async (req: Request, res: Response) => {
             );
         
         if (result.rows.length == 0){
-            return res.status(400).send('Checklist item doesnt exist');
+            return res.status(404).send('Checklist item doesnt exist');
         }
         if ((result.rows[0]).user_id != req.user_id){
-            return res.status(400).send('Trying to change someone elses list');
+            return res.status(403).send('Trying to change someone elses list');
         }
 
        const updated = await pool.query(
@@ -83,7 +83,7 @@ router.post('/:checklist_id/delete', async (req: Request, res: Response) => {
         [(result.rows[0].position), (result.rows[0].user_id)]
        );
         
-        res.json(updated);
+        res.status(204).json(updated);
 
     }
     catch(err){
@@ -99,7 +99,7 @@ router.post('/:user_id/add', async (req: Request, res: Response) => {
         const user_id = req.params.user_id;
 
         if (user_id != req.user_id){
-            return res.status(400).send('Wrong user bru');
+            return res.status(403).send('Wrong user bru');
         }
         
         if (req.body.task_name == null || !req.body.position == null){
@@ -114,7 +114,7 @@ router.post('/:user_id/add', async (req: Request, res: Response) => {
             [req.body.task_name, req.params.user_id, req.body.position]
         )
         
-        res.json(updated);
+        res.status(201).json(updated);
 
     }
     catch(err){

@@ -10,12 +10,12 @@ interface TokenPayload extends JwtPayload{
 export default async function verifyToken(req: Request, res: Response, next: NextFunction) {
     try{
         if (!req.headers.authorization){
-            return res.status(500).send('ur token was shit');
+            return res.status(400).send('ur token was shit');
         }
         else{
             const tokenHeader = req.headers.authorization;
             if (tokenHeader.length < 7){
-                return res.status(500).send('ur token is too short bru');
+                return res.status(400).send('ur token is too short bru');
             }
             const tokenJWT = tokenHeader.slice(7, tokenHeader.length);
             const secret = process.env.JWT_SECRET!;
@@ -27,6 +27,6 @@ export default async function verifyToken(req: Request, res: Response, next: Nex
     }
     catch (err){
         console.log('JWT Token verification failed');
-        res.status(401).send('ur token was shit');
+        res.status(401).send('not logged in');
     }
 }
